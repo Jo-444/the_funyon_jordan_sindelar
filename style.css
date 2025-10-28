@@ -1,0 +1,163 @@
+:root {
+    --primary-color: #f6b380;
+    --secondary-color: #80c3f6;
+    --third-color: rgb(231, 224, 224);
+    --forth-color: #333;
+}
+
+/* Mobile-first: default styles for small screens */
+body {
+    font-family: Arial, sans-serif; /* this will change the font type on the website */
+    margin: 0; /* this changes the defualt margin around the body*/
+    line-height: 1.6; /* this code ensurse the hieght between th elines is 1.6*/
+    background-color: rgb(231, 224, 224); /* this will change the background color of the website*/
+    color: #333; /* this chnages the color of the text*/
+}
+
+.site-title {
+    text-align: center; /* this centers the title on the website*/
+    padding: 1rem; /* this will add padding for the title*/
+    background-color: #f6b380;
+    color: #120326;
+    margin: 0;
+}
+
+nav ul {
+    list-style: decimal; /* this will remove the bullet points*/
+    padding: 0;
+    margin: 0;
+    background-color: #c49afa;
+    text-align: center;
+    color: var(--forth-color);
+    
+}
+
+nav li {
+    padding: 0.5rem;
+    border-bottom: 1px solid #120326; /* this makes sure there is a border between each nav item*/
+}
+
+.nav {
+    color: white; 
+    text-decoration: none; /* this will remove the underline from the links*/
+    font-weight: bold; /* this makes the text bold*/
+    display: block; /* this will make sure the navagation item is clickable*/
+}
+
+
+
+.section {
+    background-color: white;
+    padding: 1rem;
+    margin-bottom: 1rem; /* this ensures there is space between the stories*/
+    border-radius: 8px; /* this makes the corners rounded*/
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* This makes a slight shadow around the stories*/
+    overflow: auto; /* Important for clearing floats later */
+}
+
+.story-title {
+    color: #80c3f6;
+}
+
+.story-image {
+    width: 100%; /* this makes the photos take 100% of the container space*/
+    height: auto; /* this makes the aspect ratio automatic*/
+    margin-bottom: 1rem;
+}
+
+
+/* Media Query 1: Tablets and larger (576px) */
+
+@media (min-width: 576px) {
+    /* Make the navigation bar horizontal */
+    nav ul {
+        display: inline-block;
+        width: 45%;
+        text-align: center;
+    }
+
+    nav li {
+        display: inline-block;
+        border-bottom: none;
+        padding: 10px;
+        text-align: center;
+    }
+
+    /* Make image float to the left and have the text wrap it */
+    .story-image {
+        width: 40%;
+        float: left;
+        margin-right: 1rem;
+        margin-bottom: 0.5rem;
+    }
+}
+
+
+/* Media Query 2: Small desktops (720px) */
+
+@media (min-width: 720px) {
+    /* Changes the main content to center it */
+    main {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    /* the news stories take a smeller percent of the container */
+    .section {
+        width: 95%; /*this sets the width to 95%*/
+        margin: 1rem auto; /* this sets the margins of the content*/
+    }
+
+    .story-image {
+        width: 40%; /* this makes sure the width is 40%*/
+        
+    }
+
+    nav ul {
+        display: inline-block; /* this lets the ul list to sit aling the other elements*/
+        width: 100%;
+        text-align: center; /*this centers the text*/
+    }
+
+    nav li {
+        display: inline-block;
+        border-bottom: none;
+        padding: 10px;
+        text-align: center;
+    }
+
+}
+
+
+/* Media Query 3: Large desktops (992px) */
+
+@media (min-width: 1000px) {
+    /* Main content now a three-column layout using float */
+    main {
+        width: 100%;
+        overflow: auto; /*this will make sure the content does not overflow*/
+        margin: 0 auto;
+        
+
+    }
+
+    .section {
+        width: 48%; /* Adjust for 2-column layout */
+        float: left; /*this will have the content float to the left*/
+        margin: 1%;
+    }
+
+    /* Makes the stories side by side. First story is visible. */
+    #story1 {
+        display: block; /* this will change the element to be block level*/
+    }
+
+    /* Clear floats after the section elements to prevent layout issues */
+    main:after {
+        display: table;
+        clear: both;
+    }
+
+    
+    
+}
